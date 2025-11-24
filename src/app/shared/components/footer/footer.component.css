@@ -1,0 +1,43 @@
+/* src/app/shared/components/footer/footer.component.css */
+/* .footer {
+  background: linear-gradient(45deg, #FF6A00, #EE0979, #00C9FF);
+  color: #fff;
+  padding: 15px 0;
+  font-size: 14px;
+  position: sticky;
+  bottom: 0;
+  width: 100%;
+  text-align: center;
+  border-top: 1px solid rgba(255,255,255,0.1);
+
+} */
+
+/* .footer a {
+  color: #ff6a00;
+  text-decoration: none;
+} */
+
+/* .footer a:hover {
+  text-decoration: underline;
+} */
+/* src/app/shared/components/footer/footer.component.css */
+.footer {
+  background: linear-gradient(90deg, #220022, #1a001a); /* subtle dark gradient */
+  color: #fff;
+  padding: 15px 0;
+  font-size: 14px;
+  position: sticky;
+  bottom: 0;
+  width: 100%;
+  text-align: center;
+  border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+.footer a {
+  color: #ff6a00; /* subtle accent */
+  text-decoration: none;
+}
+
+.footer a:hover {
+  text-decoration: underline;
+}

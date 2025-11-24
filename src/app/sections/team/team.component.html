@@ -1,0 +1,29 @@
+<section id="team" class="team-section text-center">
+  <div class="container">
+    <h2 class="section-title">Meet Our Team</h2>
+    <hr class="divider">
+
+    <div class="row">
+      <div class="col-xs-12 col-sm-6 col-md-3" *ngFor="let member of members">
+        <div class="team-card text-center">
+          <img [src]="member.image" alt="{{member.name}}" class="img-responsive team-img">
+
+          <h4>{{ member.name }}</h4>
+          <p>{{ member.role }}</p>
+
+          <!-- Tooltip for Bio using ngx-bootstrap -->
+          <button type="button" class="btn btn-primary btn-xs" tooltip="{{ member.bio }}">
+            View Bio
+          </button>
+
+          <!-- Social Links -->
+          <div class="social-links" *ngIf="member.social?.length">
+            <a *ngFor="let soc of member.social" [href]="soc.url" target="_blank">
+              <i class="fa fa-{{soc.platform}}"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

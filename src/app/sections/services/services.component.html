@@ -1,0 +1,52 @@
+<section id="services" class="services-section text-center">
+  <div class="container">
+    <h2 class="section-title">Our Services</h2>
+    <hr class="divider">
+
+    <div class="row">
+      <div class="col-sm-6 col-md-4" *ngFor="let service of services">
+        <div class="service-card text-center">
+          <i class="fa {{ service.icon }} service-icon"></i>
+          <h4>{{ service.title }}</h4>
+          <p>{{ service.description }}</p>
+          <!-- Button triggers modal and sets selected service -->
+          <button type="button" class="btn btn-primary btn-sm" 
+                  data-toggle="modal" 
+                  data-target="#serviceModal"
+                  (click)="selectedService = service">
+            Learn More
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Single Modal -->
+<div id="serviceModal" class="modal fade" tabindex="-1" role="dialog" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content" *ngIf="selectedService">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal">&times;</button>
+        <h4 class="modal-title">{{ selectedService.title }}</h4>
+      </div>
+      <div class="modal-body">
+        <p>{{ selectedService.description }}</p>
+
+        <div *ngIf="selectedService.features?.length">
+          <strong>Features:</strong>
+          <ul>
+            <li *ngFor="let f of selectedService.features">{{ f }}</li>
+          </ul>
+        </div>
+
+        <div class="alert alert-info" *ngIf="!selectedService.features?.length">
+          No features listed for this service.
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>

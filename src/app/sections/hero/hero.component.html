@@ -1,0 +1,41 @@
+<section id="home" class="hero-section">
+  <div class="container">
+    <div class="row hero-inner">
+
+      <!-- left -->
+      <div class="col-md-6 col-sm-12 hero-left">
+        <h1 class="hero-heading">A creative studio born from intention.</h1>
+        <p class="hero-sub">
+          Designing experiences with precision, depth, and emotion.
+        </p>
+
+        <div class="hero-cta">
+          <a href="#portfolio" class="btn btn-default btn-lg btn-ghost" appSmoothScroll>
+            View Work
+          </a>
+          <a href="#contact" class="btn btn-primary btn-lg" appSmoothScroll>
+            Start a Project
+          </a>
+        </div>
+      </div>
+      <!-- right -->
+      <div class="col-md-6 col-sm-12 hero-visual" aria-hidden="true">
+        <div *ngFor="let card of heroCards"
+             class="visual-card"
+             [ngStyle]="{
+               'width.px': card.width,
+               'height.px': card.height,
+               'left.px': card.left,
+               'top.px': card.top,
+               'transform': card.rotate,
+               'z-index': card.zIndex
+             }">
+          <div class="card-img-wrapper">
+            <img [src]="card.src" [alt]="card.alt">
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>

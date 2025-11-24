@@ -1,0 +1,85 @@
+<section id="portfolio" class="portfolio-section text-center">
+  <div class="container">
+    <h2 class="section-title">Our Portfolio</h2>
+    <hr class="divider">
+
+    <div class="text-center" style="margin-bottom: 20px; display: flex; justify-content: center;">
+  <div class="btn-group" dropdown>
+    <button dropdownToggle type="button" class="btn btn-primary">
+      {{ selectedCategory }} <span class="caret"></span>
+    </button>
+    <ul *dropdownMenu class="dropdown-menu" role="menu">
+      <li role="menuitem" *ngFor="let cat of categories">
+        <a class="dropdown-item" href="javascript:void(0)" (click)="selectCategory(cat)">
+          {{ cat }}
+        </a>
+      </li>
+    </ul>
+  </div>
+</div>
+    <div class="row">
+      <div class="col-sm-6 col-md-4" *ngFor="let item of filteredItems">
+        <div class="portfolio-card text-center">
+          <img [src]="item.images[0]" class="img-responsive" alt="{{item.title}}">
+          <h4>{{ item.title | titlecase }}</h4>
+          <p>Category: {{ item.category }}</p>
+          <button class="btn btn-info btn-sm" data-toggle="modal" data-target="#portfolioModal" (click)="selectItem(item)">
+            View Details
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="portfolioModal" class="modal fade" tabindex="-1" role="dialog" aria-hidden="true">
+  <div class="modal-dialog modal-lg" *ngIf="selectedItem">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal">&times;</button>
+        <h4 class="modal-title">{{ selectedItem.title | titlecase }}</h4>
+      </div>
+      <div class="modal-body">
+        <!-- Carousel -->
+        <carousel>
+          <slide *ngFor="let img of selectedItem.images">
+            <img [src]="img" class="img-responsive" alt="{{selectedItem.title}}">
+          </slide>
+        </carousel>
+
+        <p>Category: {{ selectedItem.category }}</p>
+        <p>Date: {{ selectedItem.date | date:'mediumDate' }}</p>
+    <p *ngIf="selectedItem.rating">
+  Rating:
+  <span *ngFor="let star of getStars(selectedItem.rating)">
+    <i class="fa fa-star text-warning"></i>
+  </span>
+  <span *ngFor="let empty of getEmptyStars(selectedItem.rating)">
+    <i class="fa fa-star-o text-warning"></i>
+  </span>
+  {{ selectedItem.rating }}/5
+</p>
+
+
+
+
+        <!-- Accordion -->
+        <accordion>
+          <accordion-group heading="Project Features">
+            <ul>
+              <li *ngIf="selectedItem.category==='Web Design'">Responsive Design</li>
+              <li *ngIf="selectedItem.category==='Web Design'">Cross-Browser Compatibility</li>
+              <li *ngIf="selectedItem.category==='Branding'">Logo & Visual Identity</li>
+              <li *ngIf="selectedItem.category==='Branding'">Brand Guidelines</li>
+              <li *ngIf="selectedItem.category==='UI/UX'">User Flow Optimization</li>
+              <li *ngIf="selectedItem.category==='UI/UX'">Interactive Prototype</li>
+            </ul>
+          </accordion-group>
+        </accordion>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>

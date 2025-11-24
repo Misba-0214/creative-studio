@@ -1,0 +1,71 @@
+/* You can add global styles to this file, and also import other style files */
+html,body { height:100%; }
+body {
+  margin:0;
+  font-family: 'Poppins', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background:#fff;
+  color:#111;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  background:
+    radial-gradient(1200px 400px at 10% 10%, rgba(255,0,60,0.06), transparent 8%),
+    radial-gradient(900px 300px at 90% 90%, rgba(0,50,255,0.05), transparent 10%),
+    linear-gradient(180deg, #1a001a 0%, #220022 40%, #000033 100%);
+  background-attachment: fixed;
+}
+
+/* prefer small reset of anchor */
+a { color:inherit; }
+
+/* Required for ngx-bootstrap datepicker in Bootstrap 3 */
+.bs-datepicker {
+  box-sizing: border-box;
+}
+
+.bs-datepicker * {
+  box-sizing: inherit;
+}
+.bs-datepicker .bs-datepicker-body table td.selected,
+.bs-datepicker .bs-datepicker-body table td.selected span {
+  background-color: #337ab7;
+  color: #fff;
+}
+
+.bs-datepicker .bs-datepicker-body table td.today span {
+  border: 1px solid #337ab7;
+}
+.bs-datepicker {
+  background: #fff;
+  border: 1px solid #ccc;
+  display: inline-block;
+}
+
+.bs-datepicker .bs-datepicker-head {
+  padding: 8px;
+  border-bottom: 1px solid #ccc;
+}
+
+.bs-datepicker .bs-datepicker-body {
+  padding: 8px;
+}
+
+.bs-datepicker .bs-datepicker-body table {
+  width: 100%;
+  text-align: center;
+}
+
+.bs-datepicker .bs-datepicker-body tbody tr td {
+  padding: 6px;
+  cursor: pointer;
+}
+.bs-datepicker .bs-datepicker-body table td:hover span {
+  background-color: #eee;
+}.bs-datepicker-container {
+  z-index: 1060 !important;
+}
+
+input[bsDatepicker].form-control {
+  height: 34px;
+  padding: 6px 12px;
+  font-size: 14px;
+}

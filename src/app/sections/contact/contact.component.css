@@ -1,0 +1,66 @@
+/* Minimal Contact Section Styling */
+.contact-section {
+  padding: 30px 0;
+  background:
+    radial-gradient(1200px 400px at 10% 10%, rgba(255,0,60,0.06), transparent 8%),
+    radial-gradient(900px 300px at 90% 90%, rgba(0,50,255,0.05), transparent 10%),
+    linear-gradient(180deg, #1a001a 0%, #220022 40%, #000033 100%);
+  color: #fff;
+}
+
+.section-title {
+  font-size: 36px;
+  font-weight: 700;
+}
+.divider {
+  width: 80px;
+  height: 3px;
+  background: linear-gradient(90deg,#FF6A00,#EE0979);
+  border: none;
+  margin: 20px auto;
+}
+
+/* Alert bar at top */
+.alert-bar {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 400px;
+  z-index: 1050;
+  text-align: center;
+  padding: 6px 15px;
+  font-size: 14px;
+}
+
+/* Datepicker Input */
+.bs-datepicker input.form-control {
+  font-size: 14px;
+  padding: 6px 10px;
+  color: #000;
+  background-color: #fff;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+}
+
+/* Datepicker Popup (Calendar) */
+.bs-datepicker .bs-datepicker-body {
+  background-color: #fff;       /* calendar background */
+  color: #000;                  /* text color */
+  border-radius: 4px;
+  border: 1px solid #ccc;
+}
+.bs-datepicker .bs-datepicker-head {
+  background-color: #f5f5f5;    /* month/year header */
+  color: #000;
+}
+.bs-datepicker .bs-datepicker-table td, 
+.bs-datepicker .bs-datepicker-table th {
+  color: #000;
+}
+.bs-datepicker .bs-datepicker-table td:hover {
+  background-color: #eee;
+}
+.bs-datepicker {
+  z-index: 1055 !important; /* make sure it is above navbar/alerts */
+}
